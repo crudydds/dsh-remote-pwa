@@ -1,0 +1,73 @@
+{
+  "name": "dsh-link",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "DeepSeek Harness plugin: private IPv6 endpoint + certificate for remote access",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./client": "./src/client/bundle.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": [
+        "./cordis.patch.yml"
+      ]
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-remote-connection"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=24.22.3",
+    "dsh": "0.3.0-alpha.1"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.2.0-alpha.4",
+    "@deepseek-ai/dsh": "0.3.0-alpha.1"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@dsh-link/shared": "workspace:*",
+    "acme-client": "5.4.0",
+    "node-forge": "1.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "@types/node-forge": "1.3.11",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "files": [
+    "dist",
+    "src/client/bundle.js",
+    "locale",
+    "docs/DETAIL.md",
+    "cordis.patch.yml",
+    "icon.svg"
+  ]
+}

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="dsh-link 手机端：邀请码注册、Passkey 登录、主机绑定与可达性自检" />
+    <title>远程连接 · 登录</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>远程连接</h1>
+      <p class="muted">手机端 · dsh-link</p>
+    </header>
+
+    <main>
+      <div id="banner" class="banner" role="alert" hidden></div>
+
+      <section id="view-booting" class="card">
+        <p class="status" role="status">正在检查浏览器环境…</p>
+      </section>
+
+      <section id="view-unsupported" class="card" hidden>
+        <h2>无法继续</h2>
+        <p id="unsupported-reason" class="error-text"></p>
+        <p class="muted">需要 iOS 18 及以上的 Safari，或近两年的 Android Chrome，并通过 HTTPS 打开本页。</p>
+      </section>
+
+      <section id="view-auth" hidden>
+        <div id="pane-invite" class="card" hidden>
+          <h2>用邀请码注册本机</h2>
+          <p class="muted">
+            邀请码一次性使用。注册会生成<strong>不可导出</strong>的设备密钥，并创建 Passkey（面容 / 指纹 /
+            系统 PIN）作为第二因素。
+          </p>
+          <form id="invite-form" novalidate>
+            <label for="invite-code">邀请码</label>
+            <input
+              id="invite-code"
+              name="inviteCode"
+              type="text"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXXX"
+            />
+            <p id="invite-hint" class="hint" role="status"></p>
+            <button id="invite-submit" class="button primary" type="submit">注册本机</button>
+          </form>
+          <button id="recover-open-invite" class="link" type="button">已有恢复码？用恢复码恢复</button>
+        </div>
+
+        <div id="pane-device" class="card" hidden>
+          <h2>本机已注册</h2>
+          <p id="device-summary" class="muted"></p>
+          <button id="login-submit" class="button primary" type="button">用 Passkey 登录</button>
+          <p id="login-hint" class="hint" role="status"></p>
+          <div class="button-row">
+            <button id="recover-open-device" class="link" type="button">用恢复码恢复</button>
+            <button id="switch-to-invite" class="link" type="button">用新邀请码重新注册</button>
+          </div>
+        </div>
+
+        <details id="recover-box" class="card recovery">
+          <summary>用恢复码恢复</summary>
+          <form id="recover-form" novalidate>
+            <label for="recovery-code">恢复码</label>
+            <input
+              id="recovery-code"
+              name="recoveryCode"
+              type="text"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              placeholder="粘贴恢复码"
+            />
+            <p id="recover-hint" class="hint" role="status"></p>
+            <button id="recover-submit" class="button secondary" type="submit">恢复并设置新的设备密钥</button>
+          </form>
+          <p class="muted">恢复会轮换设备密钥、撤销所有会话与 Passkey，主机绑定关系保留。</p>
+        </details>
+      </section>
+
+      <section id="view-codes" class="card" hidden>
+        <h2>请保存恢复码</h2>
+        <p class="warn">这些恢复码只显示这一次，之后无法再次查看。请抄写下来或保存到密码管理器。</p>
+        <ol id="codes-list" class="codes"></ol>
+        <label class="checkbox">
+          <input id="codes-confirm" type="checkbox" />
+          我已妥善保存这些恢复码
+        </label>
+        <button id="codes-continue" class="button primary" type="button" disabled>继续</button>
+        <p id="codes-hint" class="hint" role="status"></p>
+      </section>
+
+      <section id="view-session" class="card" hidden>
+        <h2>已登录</h2>
+        <p id="session-summary" class="muted"></p>
+        <a id="go-hosts" class="button primary" href="./hosts.html">进入主机列表</a>
+        <button id="refresh-codes" class="button secondary" type="button">重新生成恢复码</button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>dsh-link · 直连 IPv6，服务器只负责地址与证书</p>
+    </footer>
+
+    <script type="module" src="./home.js"></script>
+  </body>
+</html>

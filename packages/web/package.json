@@ -1,0 +1,23 @@
+{
+  "name": "@dsh-link/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "dsh-link phone web app: invite redemption, passkeys, host binding, host list",
+  "engines": {
+    "node": ">=24.21"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@dsh-link/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.9",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

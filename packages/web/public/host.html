@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="主机详情与可达性自检" />
+    <title>远程连接 · 主机详情</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>主机详情</h1>
+      <p class="muted"><a href="./hosts.html">返回主机列表</a></p>
+    </header>
+
+    <main>
+      <div id="banner" class="banner" role="alert" hidden></div>
+
+      <section id="view-booting" class="card">
+        <p class="status" role="status">正在加载主机信息…</p>
+      </section>
+
+      <section id="view-login-required" class="card" hidden>
+        <h2>请先登录</h2>
+        <p class="muted">查看主机详情需要先在这台手机上完成注册或登录。</p>
+        <a class="button primary" href="./index.html">去登录</a>
+      </section>
+
+      <section id="view-error" class="card" hidden>
+        <h2>无法加载</h2>
+        <p id="error-text" class="error-text"></p>
+        <button id="retry-button" class="button primary" type="button">重试</button>
+      </section>
+
+      <section id="view-detail" hidden>
+        <div class="card">
+          <h2 id="host-title"></h2>
+          <p id="host-status" class="badge"></p>
+          <p id="host-address" class="meta address"></p>
+          <p id="host-port" class="meta"></p>
+          <p id="host-cert" class="meta"></p>
+          <p id="host-probe" class="meta"></p>
+          <a id="host-open" class="button primary" href="#" target="_blank" rel="noopener noreferrer">在 DSH 中打开</a>
+        </div>
+
+        <div id="host-ca" class="card" hidden>
+          <h3>安装根证书</h3>
+          <p class="muted">
+            这台主机的证书由它自己的本地 CA 签发（IPv6 直连，没有域名）。先在这台手机上安装并信任根证书，再用 IPv6 打开 DSH 才不会报证书错误。每台手机只需安装一次。
+          </p>
+          <a id="host-ca-link" class="button secondary" href="#" download>下载根证书（ca.pem）</a>
+          <p class="muted">
+            iOS：下载后在「设置 → 已下载描述文件」里安装，再到「设置 → 通用 → 关于本机 → 证书信任设置」为这张根证书开启完全信任。
+          </p>
+          <p class="muted">
+            Android：在「设置 → 安全 → 加密与凭据 → 安装证书 → CA 证书」里安装，用途请选「VPN 和应用」。
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>备用启动链接</h3>
+          <p id="bootstrap-hint" class="muted"></p>
+          <p id="bootstrap-saved" class="meta" hidden>已保存备用启动链接：主机换地址后可以自动重新登录，不需要电脑重新批准。</p>
+          <p id="bootstrap-empty" class="meta" hidden></p>
+          <div class="button-row">
+            <input id="bootstrap-input" type="text" placeholder="粘贴 #bootstrap=主机ID.令牌" autocomplete="off" />
+            <button id="bootstrap-save" class="button secondary" type="button">重新授权（粘贴链接）</button>
+            <button id="bootstrap-clear" class="button danger" type="button" hidden>清除</button>
+          </div>
+          <p id="bootstrap-status" class="hint" role="status"></p>
+        </div>
+
+        <div class="card">
+          <h3>可达性自检</h3>
+          <p class="muted">
+            用当前手机、当前网络直接连接主机（8 秒超时）。移动网络和 Wi-Fi 的 IPv6 可用性可能不同。
+          </p>
+          <button id="probe-button" class="button secondary" type="button">开始自检</button>
+          <p id="probe-result" class="hint" role="status"></p>
+          <p id="probe-report" class="hint" role="status"></p>
+        </div>
+
+        <div class="card">
+          <h3>在 DSH 里登录</h3>
+          <p class="muted">
+            在电脑上的 DSH「设置 → 远程连接」里生成二维码，再用手机相机扫码，即可在官方界面里登录。绑定记录只表示这台手机属于你，不构成访问控制。
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>解绑</h3>
+          <p class="muted">解绑只删除服务里的绑定记录，不会让已经登录 DSH 的手机退出登录。</p>
+          <p id="unbind-hint" class="hint"></p>
+          <button id="unbind-button" class="button danger" type="button">解绑这台主机</button>
+          <button id="unbind-cancel" class="button secondary" type="button" hidden>取消</button>
+          <p id="unbind-status" class="hint" role="status"></p>
+        </div>
+      </section>
+
+      <section id="view-unbound" class="card" hidden>
+        <h2>已解除绑定</h2>
+        <p class="muted">这台主机已从本机解绑。已经登录 DSH 的会话不受影响。</p>
+        <a class="button primary" href="./hosts.html">返回主机列表</a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>dsh-link · 手机直连 IPv6，数据不经过登记服务</p>
+    </footer>
+
+    <script type="module" src="./host-detail.js"></script>
+  </body>
+</html>

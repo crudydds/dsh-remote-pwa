@@ -1,0 +1,48 @@
+# 裸机（不用 Docker）部署单元 —— 可选，见 deploy/systemd/README.md。
+#
+# 前提：系统 Node >= 24.21、本机 PostgreSQL 16、仓库与产物在 /opt/dsh-link、
+# 环境文件在 /etc/dsh-link/env（chmod 600，root 属主，见 env.example）。
+# 安装：
+#   install -m 0644 deploy/systemd/dsh-link.service /etc/systemd/system/
+#   systemctl daemon-reload && systemctl enable --now dsh-link
+
+[Unit]
+Description=DSH Link registration server (@dsh-link/server)
+Documentation=file:/opt/dsh-link/docs/DEPLOY.md
+After=network-online.target postgresql.service
+Wants=network-online.target
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=dsh-link
+Group=dsh-link
+WorkingDirectory=/opt/dsh-link
+EnvironmentFile=/etc/dsh-link/env
+ExecStart=/usr/bin/node /opt/dsh-link/packages/server/dist/main.js
+Restart=on-failure
+RestartSec=3
+# main.ts drains for 10s on SIGTERM.
+TimeoutStopSec=15
+KillSignal=SIGTERM
+
+# 加固：只读系统盘，仅状态目录与 /tmp 可写。
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+ReadWritePaths=/var/lib/dsh-link
+StateDirectory=dsh-link
+# 与 compose 的 512m 限制对齐（1.6G 的机器上必须留余量）。
+MemoryMax=512M
+TasksMax=256
+
+[Install]
+WantedBy=multi-user.target

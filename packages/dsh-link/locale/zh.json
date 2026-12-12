@@ -1,0 +1,41 @@
+{
+  "title": "远程访问（IPv6 直连 + 受信证书）",
+  "state": {
+    "unbound": "未绑定",
+    "awaiting_approval": "等待手机确认",
+    "bound": "已绑定（等待签发证书）",
+    "issuing_cert": "正在签发证书",
+    "ready": "已就绪"
+  },
+  "degradation": {
+    "no_ipv6": "未找到可用的公网 IPv6 地址，保留原有监听配置",
+    "dns_error": "AAAA 记录更新失败，手机可能无法解析该域名",
+    "acme_error": "证书签发或续期失败，将自动重试",
+    "server_unreachable": "登记服务暂时不可达，已连接的手机不受影响",
+    "config_error": "DSH 拒绝了本地监听配置写入（三行配置未生效）",
+    "revoked": "主机令牌已被服务端撤销，请重新绑定"
+  },
+  "fields": {
+    "state": "绑定状态",
+    "subdomain": "子域名",
+    "address": "访问地址",
+    "certificate": "证书",
+    "degradation": "降级原因",
+    "bindings": "已绑定手机",
+    "lastError": "最近错误"
+  },
+  "actions": {
+    "bind": "绑定手机",
+    "unbind": "解绑",
+    "revokeAllDevices": "撤销全部设备登录",
+    "confirm": "确认",
+    "cancel": "取消"
+  },
+  "hostCode": {
+    "hint": "在手机上打开下方地址并确认本次绑定：",
+    "verificationUri": "确认地址",
+    "qrPayload": "二维码载荷",
+    "expiresAt": "有效期至"
+  },
+  "remoteLimit": "方案 II 限制：本插件只改写 DSH 的监听地址与证书。同一 DSH 上的远程设备登录凭据由 Remote 连接插件签发，撤销后需要设备重新登录；已通过 HTTPS 建立会话的手机不会因地址变更被断开。"
+}

@@ -1,0 +1,34 @@
+# Build context filter for deploy/Dockerfile (BuildKit reads the
+# `<Dockerfile>.dockerignore` next to the Dockerfile, so this stays inside
+# deploy/ and never widens the repo-root config).
+#
+# Never ship local state, secrets or host evidence into the image.
+.git
+.gitignore
+.pnpm-store
+node_modules
+**/node_modules
+**/dist
+coverage
+.vitest-*
+*.log
+*.pem
+*.key
+.DS_Store
+
+# Server-side and local-only material.
+deploy
+docs
+scripts
+.env
+.env.*
+**/.env
+**/.env.local
+
+# Tests, fixtures and spikes are not needed to build the artifacts.
+**/test
+**/tests
+**/*.test.*
+**/*.spec.*
+scripts/rig
+scripts/e2e

@@ -1,0 +1,18 @@
+# dsh-link bundle patch.
+#
+# The bundle adds exactly one row: the Host half that observes the DSH listener and,
+# once a phone is bound, rewrites the `webserver` / `web-runtime` / `connection` rows
+# for the chosen IPv6 address and certificate. The row id is explicit because DSH
+# recreates rows without an id on every Loader reconciliation
+# (docs/spikes/config-editor.md, "anonymous insert rows").
+#
+# `server` must point at the registration service of the deployment.
+- insert:
+    - id: dsh-link
+      name: dsh-link
+      config:
+        server: https://api.dsh-link.invalid
+        port: 3080
+        interface: auto
+        addressPollSec: 60
+        renewBeforeDays: 30

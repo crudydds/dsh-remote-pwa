@@ -1,0 +1,9 @@
+{
+  "name": "@spike/config-editor",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Spike: edits the webserver / web-runtime / connection rows through ctx.configEditor",
+  "exports": { ".": "./index.js" },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}

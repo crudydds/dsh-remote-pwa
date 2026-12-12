@@ -1,0 +1,19 @@
+{
+  "name": "dsh-link 远程连接",
+  "short_name": "远程连接",
+  "description": "用手机管理 DSH 远程访问：邀请码注册、Passkey 登录、绑定主机、可达性自检",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#1463ff",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

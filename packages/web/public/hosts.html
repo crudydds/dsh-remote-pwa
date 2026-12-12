@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="我的 DSH 主机" />
+    <title>远程连接 · 我的主机</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>我的主机</h1>
+      <p class="muted">已绑定到这台手机</p>
+    </header>
+
+    <main>
+      <div id="banner" class="banner" role="alert" hidden></div>
+
+      <section id="view-booting" class="card">
+        <p class="status" role="status">正在加载主机列表…</p>
+      </section>
+
+      <section id="view-login-required" class="card" hidden>
+        <h2>请先登录</h2>
+        <p class="muted">查看主机需要先在这台手机上完成注册或登录。</p>
+        <a class="button primary" href="./index.html">去登录</a>
+      </section>
+
+      <section id="view-error" class="card" hidden>
+        <h2>加载失败</h2>
+        <p id="error-text" class="error-text"></p>
+        <button id="retry-button" class="button primary" type="button">重试</button>
+      </section>
+
+      <section id="view-empty" class="card" hidden>
+        <h2>还没有绑定主机</h2>
+        <p class="muted">
+          在电脑上的 DSH「设置 → 远程连接」里点「绑定手机」，用手机相机扫描二维码即可。
+        </p>
+        <a class="button secondary" href="./index.html">返回登录页</a>
+      </section>
+
+      <section id="view-list" hidden>
+        <ul id="host-list" class="host-list"></ul>
+        <button id="refresh-button" class="button secondary" type="button">刷新</button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>dsh-link · 在线状态与证书信息来自登记服务</p>
+    </footer>
+
+    <script type="module" src="./hosts.js"></script>
+  </body>
+</html>

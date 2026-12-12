@@ -1,0 +1,47 @@
+# DSH Link 反代样例（Caddy 2.8+）
+#
+# 用法：把下面的站点块加进你现有 Caddy 的 Caddyfile，然后 `caddy reload`。
+# 若本机 80/443 已被既有反向代理（如已有 Caddy 实例）占用，不要新起一个 Caddy 抢端口，
+# 优先把 api.<域名> 加进那个实例（见 docs/DEPLOY.md「真实域名切换」）。
+#
+# 三层域名不要混淆：
+#   api.<域名>             ← 本机（注册服务器 / API / /app/ 页面）
+#   <主机名>.dsh.<域名>     ← 用户电脑（插件监听的直连端点，证书由插件自签）
+# 手机端访问的是「用户电脑的子域名」，不经过这里；本服务器只有 API 与页面。
+#
+# 前置条件（缺一不可）：
+#   1. deploy/.env 里 PUBLIC_URL=https://api.<域名>
+#   2. deploy/.env 里 TRUST_PROXY=1（否则限流拿到的都是 Caddy 的 IP）
+#   3. DNS A/AAAA 已指向本机，且 80/443 可从公网访问（Let's Encrypt HTTP-01）
+
+api.<域名> {
+	encode zstd gzip
+
+	# 本机 compose 默认只把 8080 绑到 127.0.0.1。
+	# 若 Caddy 跑在容器里，改用它到宿主的网关地址：172.17.0.1:8080
+	reverse_proxy 127.0.0.1:8080
+
+	header {
+		# 页面本身已带 CSP / X-Frame-Options / nosniff，这里只补 HSTS 与去 Server。
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+
+	# 不缓存 API；静态页面由应用自己发 cache-control: no-cache。
+	@api path /v1/*
+	header @api Cache-Control "no-store"
+
+	log {
+		output file /var/log/caddy/dsh-link-access.log {
+			roll_size 10mb
+			roll_keep 3
+		}
+		format json
+	}
+}
+
+# 可选：管理端只允许办公网/跳板访问（/v1/admin/* 需要 Bearer）。
+# api.<域名> 块内可加：
+#   @admin path /v1/admin/*
+#   respond @admin 403
+# 但 deploy.sh / smoke.sh 用 127.0.0.1 直连，不受影响。

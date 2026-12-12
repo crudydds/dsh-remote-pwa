@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="确认绑定 DSH 主机" />
+    <title>远程连接 · 确认绑定</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>确认绑定</h1>
+      <p class="muted">把手机绑定到这台电脑</p>
+    </header>
+
+    <main>
+      <div id="banner" class="banner" role="alert" hidden></div>
+
+      <section id="view-booting" class="card">
+        <p class="status" role="status">正在检查登录状态…</p>
+      </section>
+
+      <section id="view-invalid" class="card" hidden>
+        <h2>主机码无效</h2>
+        <p id="invalid-hint" class="error-text"></p>
+        <label for="invalid-input">手动输入主机码</label>
+        <input
+          id="invalid-input"
+          type="text"
+          autocomplete="off"
+          autocapitalize="characters"
+          spellcheck="false"
+          placeholder="例如 7K3M9Q2A"
+        />
+        <button id="invalid-submit" class="button primary" type="button">重新查询</button>
+        <p class="muted">主机码是 8 位字母或数字，由电脑上的 DSH 卡片生成，5 分钟内有效。</p>
+      </section>
+
+      <section id="view-login-required" class="card" hidden>
+        <h2>请先登录</h2>
+        <p class="muted">确认绑定需要先在这台手机上完成注册或登录。</p>
+        <a id="login-link" class="button primary" href="./index.html">去登录</a>
+      </section>
+
+      <section id="view-loading" class="card" hidden>
+        <p class="status" role="status">正在查询主机码…</p>
+      </section>
+
+      <section id="view-confirm" class="card" hidden>
+        <h2>确认绑定这台主机？</h2>
+        <dl class="facts">
+          <dt>主机名</dt>
+          <dd id="confirm-host"></dd>
+          <dt>来源 IP</dt>
+          <dd id="confirm-source"></dd>
+          <dt>过期时间</dt>
+          <dd id="confirm-expires"></dd>
+          <dt>有效期</dt>
+          <dd id="confirm-remaining"></dd>
+        </dl>
+        <p id="confirm-hint" class="hint" role="status"></p>
+        <div class="button-row">
+          <button id="approve-button" class="button primary" type="button">确认绑定</button>
+          <button id="deny-button" class="button secondary" type="button">拒绝</button>
+        </div>
+        <p class="muted">只在你本人电脑的 DSH 卡片显示了这个主机码时才确认。</p>
+      </section>
+
+      <section id="view-approving" class="card" hidden>
+        <p class="status" role="status">正在确认绑定…</p>
+      </section>
+
+      <section id="view-approved" class="card" hidden>
+        <h2>绑定成功</h2>
+        <p>主机地址：</p>
+        <p id="approved-fqdn" class="fqdn"></p>
+        <p class="muted">回到电脑上的 DSH 卡片继续：插件会自动完成地址上报与证书申请。</p>
+        <a class="button primary" href="./hosts.html">查看我的主机</a>
+      </section>
+
+      <section id="view-denied" class="card" hidden>
+        <h2>已拒绝</h2>
+        <p>你拒绝了这次绑定请求，电脑上的 DSH 不会拿到访问令牌。</p>
+        <a class="button secondary" href="./hosts.html">返回主机列表</a>
+      </section>
+
+      <section id="view-expired" class="card" hidden>
+        <h2>主机码已过期</h2>
+        <p>主机码 5 分钟内有效，请在电脑上重新生成后再扫码。</p>
+        <a class="button primary" href="./hosts.html">返回主机列表</a>
+      </section>
+
+      <section id="view-used" class="card" hidden>
+        <h2>主机码已被使用</h2>
+        <p>这个主机码已经绑定过，或者已被其他手机确认。如需再绑定，请在电脑上重新生成主机码。</p>
+        <a class="button secondary" href="./hosts.html">返回主机列表</a>
+      </section>
+
+      <section id="view-error" class="card" hidden>
+        <h2>查询失败</h2>
+        <p id="error-text" class="error-text"></p>
+        <button id="retry-button" class="button primary" type="button">重试</button>
+        <button id="reload-button" class="button secondary" type="button">刷新页面</button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>dsh-link · 绑定只表示归属，不构成访问控制</p>
+    </footer>
+
+    <script type="module" src="./bind.js"></script>
+  </body>
+</html>

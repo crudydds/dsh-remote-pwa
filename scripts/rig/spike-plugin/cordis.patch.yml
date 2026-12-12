@@ -1,0 +1,14 @@
+# Bundle patch of the spike package (for `install_bundle` / `dsh plugin add`).
+# The rig does not install it: setup.mjs mounts the same row through a `--patch`
+# overlay so the profile's own cordis.patch.yml stays a pristine `[]` before the edit.
+# Replace <rig> with the absolute rig directory and pick free ports.
+- insert:
+    - id: spike-config-editor
+      name: '@spike/config-editor'
+      inject: [configEditor]
+      config:
+        rigDir: <rig>
+        controlPort: 39090
+        host: '::1'
+        port: 39081
+        publicUrl: 'https://[::1]:39081/'

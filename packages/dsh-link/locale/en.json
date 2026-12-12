@@ -1,0 +1,41 @@
+{
+  "title": "Remote access (direct IPv6 + trusted certificate)",
+  "state": {
+    "unbound": "Not bound",
+    "awaiting_approval": "Waiting for the phone",
+    "bound": "Bound (certificate pending)",
+    "issuing_cert": "Issuing certificate",
+    "ready": "Ready"
+  },
+  "degradation": {
+    "no_ipv6": "No usable global IPv6 address; the listener is unchanged",
+    "dns_error": "Updating the AAAA record failed; the phone may not resolve the name",
+    "acme_error": "Certificate issuance or renewal failed; it will be retried",
+    "server_unreachable": "The registration service is unreachable; connected phones keep working",
+    "config_error": "DSH rejected the local listener configuration",
+    "revoked": "The server revoked this host token; bind again"
+  },
+  "fields": {
+    "state": "State",
+    "subdomain": "Subdomain",
+    "address": "Address",
+    "certificate": "Certificate",
+    "degradation": "Degradation",
+    "bindings": "Bound phones",
+    "lastError": "Last error"
+  },
+  "actions": {
+    "bind": "Bind phone",
+    "unbind": "Unbind",
+    "revokeAllDevices": "Revoke all device logins",
+    "confirm": "Confirm",
+    "cancel": "Cancel"
+  },
+  "hostCode": {
+    "hint": "Open this address on the phone and approve the binding:",
+    "verificationUri": "Approval address",
+    "qrPayload": "QR payload",
+    "expiresAt": "Valid until"
+  },
+  "remoteLimit": "Method II limit: this plugin only rewrites the DSH listener address and certificate. Remote device logins are issued by the Remote Connection plugin; revoking them requires those devices to log in again, and phones already connected over HTTPS are not dropped by the address change."
+}

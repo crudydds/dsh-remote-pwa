@@ -1,0 +1,31 @@
+{
+  "name": "@dsh-link/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "dsh-link registration server: identity, hosts, DNS, probe relay, audit",
+  "engines": {
+    "node": ">=24.21"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "build:dist": "node scripts/build-dist.mjs"
+  },
+  "dependencies": {
+    "@dsh-link/shared": "workspace:*",
+    "@electric-sql/pglite": "^0.6.3",
+    "@fastify/cookie": "^11.1.5",
+    "@simplewebauthn/server": "^14.2.0",
+    "fastify": "^5.12.8",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "@types/pg": "^8.23.1",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
